@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afazeres</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Afazeres</h1>
+      <p>Suas tarefas do dia</p>
+    </div>
+    <button id="tema" type="button" aria-pressed="false">Modo escuro</button>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <label for="campo" class="sr-only">Nova tarefa</label>
+      <input id="campo" type="text" placeholder="Nova tarefa" autocomplete="off">
+      <button id="btn-add" type="submit">Adicionar</button>
+      <span id="spinner" class="spinner" hidden role="status" aria-label="Adicionando tarefa"></span>
+    </form>
+    <p id="erro" class="erro" role="alert" hidden></p>
+    <div class="filtros" role="group" aria-label="Filtrar por status">
+      <button class="filtro ativo" data-filtro="todas" type="button">Todas</button>
+      <button class="filtro" data-filtro="pendentes" type="button">Pendentes</button>
+      <button class="filtro" data-filtro="concluidas" type="button">Concluídas</button>
+    </div>
+    <ul id="lista" class="lista"></ul>
+    <p id="vazio" class="vazio" hidden>Nenhuma tarefa nesta visão.</p>
+  </main>
+
+  <footer>
+    <p>Prática de Gitflow</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

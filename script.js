@@ -141,3 +141,53 @@ input.addEventListener("input", () => {
 });
 
 render();
+
+// Rodada 5 - Modo escuro
+
+const btnTema = document.getElementById("tema");
+const CHAVE_TEMA = "tasklist:tema";
+
+function aplicarTema(tema) {
+    document.documentElement.dataset.tema = tema;
+
+    btnTema.textContent = tema === "escuro"
+        ? "Modo claro"
+        : "Modo escuro";
+
+    btnTema.setAttribute(
+        "aria-pressed",
+        String(tema === "escuro")
+    );
+}
+
+function temaInicial() {
+    try {
+        const tema = localStorage.getItem(CHAVE_TEMA);
+
+        if (tema === "claro" || tema === "escuro") {
+            return tema;
+        }
+    } catch {
+        console.error("Não foi possível carregar o tema.");
+    }
+
+    return "claro";
+}
+
+btnTema.addEventListener("click", () => {
+    const temaAtual = document.documentElement.dataset.tema;
+
+    const novoTema = temaAtual === "escuro"
+        ? "claro"
+        : "escuro";
+
+    aplicarTema(novoTema);
+
+    try {
+        localStorage.setItem(CHAVE_TEMA, novoTema);
+    } catch {
+        console.error("Não foi possível salvar o tema.");
+    }
+});
+
+aplicarTema(temaInicial());

@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Task List</h1>
+        <p>Organize suas tarefas do dia a dia</p>
+    </header>
+
+    <main>
+        <section class="container">
+            <h2>Minhas tarefas</h2>
+
+            <form id="form-tarefa">
+                <input type="text" id="nova-tarefa"
+                       placeholder="Digite uma nova tarefa"
+                       aria-label="Nova tarefa">
+
+                <button type="submit" id="btn-add">
+    Adicionar
+    <span id="spinner" hidden></span>
+</button>
+            </form>
+            <p id="erro" role="alert" hidden></p>
+
+            <div class="filtros">
+                <button class="filtro ativo" data-filtro="todas">
+                    Todas
+                </button>
+
+                <button class="filtro" data-filtro="pendentes">
+                    Pendentes
+                </button>
+
+                <button class="filtro" data-filtro="concluidas">
+                    Concluídas
+                </button>
+            </div>
+
+            <ul class="lista-tarefas"></ul>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Task List - Projeto GitFlow</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

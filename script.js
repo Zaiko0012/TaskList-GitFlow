@@ -8,17 +8,27 @@ const btnAdd = document.getElementById("btn-add");
 const spinner = document.getElementById("spinner");
 const erro = document.getElementById("erro");
 
-let tarefas = [
-    {
-        texto: "Estudar para a prova",
-        concluida: false
-    },
-    {
-        texto: "Fazer atividade de GitFlow",
-        concluida: true
-    }
-];
+// Rodada 4 - LocalStorage
+const CHAVE = "tasklist:tarefas";
 
+function carregar() {
+    try {
+        const dados = JSON.parse(localStorage.getItem(CHAVE));
+        return Array.isArray(dados) ? dados : [];
+    } catch {
+        return [];
+    }
+}
+
+function salvar() {
+    try {
+        localStorage.setItem(CHAVE, JSON.stringify(tarefas));
+    } catch {
+        console.error("Não foi possível salvar as tarefas.");
+    }
+}
+
+let tarefas = carregar();
 let filtro = "todas";
 
 function visiveis() {
@@ -47,6 +57,7 @@ function render() {
 
         checkbox.addEventListener("change", () => {
             t.concluida = checkbox.checked;
+            salvar();
             render();
         });
 
@@ -79,7 +90,6 @@ botoes.forEach(b => {
     });
 });
 
-// Validacao do formulario
 function mostrarErro(mensagem) {
     erro.textContent = mensagem;
     erro.hidden = !mensagem;
@@ -88,7 +98,6 @@ function mostrarErro(mensagem) {
     input.setAttribute("aria-invalid", String(Boolean(mensagem)));
 }
 
-// Adicionar tarefas
 formulario.addEventListener("submit", evento => {
     evento.preventDefault();
 
@@ -114,6 +123,8 @@ formulario.addEventListener("submit", evento => {
             texto: texto,
             concluida: false
         });
+
+        salvar();
 
         input.value = "";
         spinner.hidden = true;

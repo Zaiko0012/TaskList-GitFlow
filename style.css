@@ -179,3 +179,55 @@ footer {
         flex: 1;
     }
 }
+/* Rodada 3 - Polimento da interface */
+
+#btn-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#btn-add:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff50;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#erro {
+    color: #dc2626;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+#nova-tarefa.invalido {
+    border: 2px solid #dc2626;
+}
+
+.container {
+    padding: 30px;
+}
+
+.tarefa {
+    padding: 18px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+}

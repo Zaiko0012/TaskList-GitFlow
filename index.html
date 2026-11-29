@@ -23,8 +23,12 @@
                        placeholder="Digite uma nova tarefa"
                        aria-label="Nova tarefa">
 
-                <button type="submit">Adicionar</button>
+                <button type="submit" id="btn-add">
+    Adicionar
+    <span id="spinner" hidden></span>
+</button>
             </form>
+            <p id="erro" role="alert" hidden></p>
 
             <div class="filtros">
                 <button class="filtro ativo" data-filtro="todas">

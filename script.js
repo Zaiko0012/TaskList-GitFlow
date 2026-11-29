@@ -4,6 +4,10 @@ const input = document.getElementById("nova-tarefa");
 const lista = document.querySelector(".lista-tarefas");
 const botoes = document.querySelectorAll(".filtro");
 
+const btnAdd = document.getElementById("btn-add");
+const spinner = document.getElementById("spinner");
+const erro = document.getElementById("erro");
+
 let tarefas = [
     {
         texto: "Estudar para a prova",
@@ -75,16 +79,54 @@ botoes.forEach(b => {
     });
 });
 
+// Validacao do formulario
+function mostrarErro(mensagem) {
+    erro.textContent = mensagem;
+    erro.hidden = !mensagem;
+
+    input.classList.toggle("invalido", Boolean(mensagem));
+    input.setAttribute("aria-invalid", String(Boolean(mensagem)));
+}
+
+// Adicionar tarefas
 formulario.addEventListener("submit", evento => {
     evento.preventDefault();
 
-    tarefas.push({
-        texto: input.value,
-        concluida: false
-    });
+    if (btnAdd.disabled) {
+        return;
+    }
 
-    input.value = "";
-    render();
+    const texto = input.value.trim();
+
+    if (!texto) {
+        mostrarErro("Digite uma tarefa antes de adicionar.");
+        input.focus();
+        return;
+    }
+
+    mostrarErro("");
+
+    btnAdd.disabled = true;
+    spinner.hidden = false;
+
+    setTimeout(() => {
+        tarefas.push({
+            texto: texto,
+            concluida: false
+        });
+
+        input.value = "";
+        spinner.hidden = true;
+        btnAdd.disabled = false;
+
+        render();
+        input.focus();
+
+    }, 600);
+});
+
+input.addEventListener("input", () => {
+    mostrarErro("");
 });
 
 render();

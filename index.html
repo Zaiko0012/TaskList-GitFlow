@@ -26,17 +26,21 @@
                 <button type="submit">Adicionar</button>
             </form>
 
-            <ul class="lista-tarefas">
-                <li class="tarefa">
-                    <span>Estudar para a prova</span>
-                    <span class="status pendente">Pendente</span>
-                </li>
+            <div class="filtros">
+                <button class="filtro ativo" data-filtro="todas">
+                    Todas
+                </button>
 
-                <li class="tarefa">
-                    <span>Fazer atividade de GitFlow</span>
-                    <span class="status concluida">Concluída</span>
-                </li>
-            </ul>
+                <button class="filtro" data-filtro="pendentes">
+                    Pendentes
+                </button>
+
+                <button class="filtro" data-filtro="concluidas">
+                    Concluídas
+                </button>
+            </div>
+
+            <ul class="lista-tarefas"></ul>
 
         </section>
     </main>

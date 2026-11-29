@@ -231,3 +231,78 @@ footer {
         padding: 15px;
     }
 }
+
+/* Rodada 5 - Dark Mode */
+
+#tema {
+    margin-top: 15px;
+    background-color: #1e293b;
+    border: 1px solid #64748b;
+}
+
+#tema:hover {
+    background-color: #334155;
+}
+
+html[data-tema="escuro"] {
+    color-scheme: dark;
+}
+
+html[data-tema="escuro"] body {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+html[data-tema="escuro"] header {
+    background-color: #1e293b;
+}
+
+html[data-tema="escuro"] .container {
+    background-color: #1e293b;
+}
+
+html[data-tema="escuro"] .tarefa {
+    background-color: #334155;
+    border-color: #475569;
+}
+
+html[data-tema="escuro"] #nova-tarefa {
+    background-color: #334155;
+    color: white;
+    border-color: #64748b;
+}
+
+html[data-tema="escuro"] #nova-tarefa::placeholder {
+    color: #cbd5e1;
+}
+
+html[data-tema="escuro"] .tarefa.concluida .texto {
+    color: #cbd5e1;
+}
+
+html[data-tema="escuro"] .status.pendente {
+    background-color: #78350f;
+    color: #fde68a;
+}
+
+html[data-tema="escuro"] .status.concluida {
+    background-color: #14532d;
+    color: #bbf7d0;
+}
+
+html[data-tema="escuro"] footer {
+    background-color: #020617;
+}
+
+html[data-tema="escuro"] #erro {
+    color: #fca5a5;
+}
+
+html[data-tema="escuro"] #tema {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+body, header, footer, .container, .tarefa {
+    transition: background-color 0.3s, color 0.3s;
+}
